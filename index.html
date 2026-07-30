@@ -470,6 +470,7 @@
       <a class="sb-link" href="https://drive.google.com/drive/u/2/folders/0ALEJ7tjD4hBjUk9PVA" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Shared Google Drive</span></a>
       <a class="sb-link" href="https://sy-27-campusdays.vercel.app/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span>SY27 Campus Days</span></a>
       <a class="sb-link" href="https://sy-27-wed-pd.vercel.app/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span>SY27 Wednesday PD</span></a>
+      <a class="sb-link" href="https://docs.google.com/spreadsheets/d/19w9pld9UtKnK34_XagOetChmuPcZb02NcgOitYtOI0U/edit?gid=184219029#gid=184219029" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span>SL Dashboard</span></a>
     </div>
     <div class="sb-foot"><b>Private copy, principal only.</b> Contains staff contacts and student notes. Keep off shared drives.<br><br>Rooted in Excellence, Built on Belonging.<br>Led by Sharmaine Lewis, Principal.</div>
   </aside>
@@ -1173,10 +1174,48 @@
     function flash(){ if(btn){ var o=btn.textContent; btn.textContent="Copied"; setTimeout(function(){btn.textContent=o;},1300); } }
     try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(flash,flash); } else { flash(); } }catch(e){ flash(); }
   }
+  var ROOTDROP={
+    "August":"9 lucky bamboo plants in simple pots","September":"9 bamboo pens, engraved Bend, Don't Break",
+    "October":"9 bamboo notebooks","November":"9 mini bamboo desk organizers","December":"9 bamboo travel mugs",
+    "January":"9 bamboo bookmark sets","February":"9 small bamboo plants","March":"9 bamboo stylus pens",
+    "April":"9 bamboo desk plants","May":"9 insulated team water bottles","June":"9 bamboo keepsakes",
+    "July":"9 bamboo plants for summer"
+  };
+  var ROOTMENU={
+    "August":[["Lucky bamboo plant","lucky bamboo plant"],["Marimo moss ball, thrives on neglect","marimo moss ball"],["Engraved wood desk sign","engraved wood desk sign quote"],["Small low-care succulent","small live succulent"]],
+    "September":[["Bamboo or wood pen, engraved","engraved bamboo wood pen"],["Wood pen gift set","wood pen gift set"],["Bamboo phone stand","bamboo phone stand"]],
+    "October":[["Bamboo notebook or journal","bamboo notebook journal"],["Cork-cover journal","cork cover journal"],["Engraved wood bookmark","engraved wood bookmark"]],
+    "November":[["Bamboo desk organizer","bamboo desk organizer"],["Wood catch-all valet tray","wood catchall valet tray"],["Bamboo coaster set","bamboo coaster set"]],
+    "December":[["Bamboo travel mug","bamboo travel mug"],["Insulated tumbler","insulated tumbler"],["Mantra mug, Bend Don't Break","motivational quote mug"]],
+    "January":[["Bamboo bookmark set","bamboo bookmark"],["Wood desk sign or block","wood desk sign quote"],["Marimo moss ball","marimo moss ball"]],
+    "February":[["Small bamboo plant","small lucky bamboo plant"],["Wood palm or worry stone","wood palm worry stone"],["Engraved wood keychain","engraved wood keychain"]],
+    "March":[["Bamboo stylus pen","bamboo stylus pen"],["Bamboo coaster set","bamboo coaster set"],["Bamboo phone stand","bamboo phone stand"]],
+    "April":[["Bamboo desk plant","small bamboo plant"],["Low-care succulent","small live succulent"],["Wood motivational desk plaque","wood motivational desk plaque"]],
+    "May":[["Insulated team water bottle","insulated water bottle"],["Bamboo tumbler","bamboo tumbler"],["Engraved wood keychain","engraved wood keychain"]],
+    "June":[["Bamboo keepsake box","bamboo keepsake box"],["Wood desk sign","wood desk sign quote"],["Bamboo coaster set","bamboo coaster set"]],
+    "July":[["Lucky bamboo plant","lucky bamboo plant"],["Marimo moss ball","marimo moss ball"],["Grow-anything seed kit","grow your own plant kit"]]
+  };
+  function amznBtn(q){
+    var url="https://www.amazon.com/s?k="+encodeURIComponent(q);
+    return '<a class="amzn" href="'+url+'" target="_blank" rel="noopener" aria-label="Search Amazon for '+esc(q)+'">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>Search Amazon</a>';
+  }
+  function buyMenuItem(opts){
+    var lis=opts.map(function(o){
+      return '<div class="opt"><span class="otext">'+esc(o[0])+'</span>'+amznBtn(o[1])+'</div>';
+    }).join("");
+    return '<li><span class="cbox" role="button" tabindex="0" aria-label="toggle">&#10003;</span>'+
+      '<span class="pl-body">Rooted keepsake for the month'+
+      '<details class="idea"><summary>Pick one, then search <span class="sc-chev">\u203a</span></summary>'+
+      '<div class="opts">'+lis+'</div></details></span></li>';
+  }
   function renderPrep(month){
     renderCalendar(month);
     var p=PREP[month]||{};
-    document.getElementById("prepBuy").innerHTML=(p.buy||[]).map(item).join("")||'<li><span>Nothing to order this month.</span></li>';
+    var rootName=ROOTDROP[month];
+    var rest=(p.buy||[]).filter(function(x){ var nm=Array.isArray(x)?x[0]:x; return nm!==rootName; });
+    var order=(ROOTMENU[month]?buyMenuItem(ROOTMENU[month]):"")+rest.map(item).join("");
+    document.getElementById("prepBuy").innerHTML=order||'<li><span>Nothing to order this month.</span></li>';
     document.getElementById("prepMake").innerHTML=(p.make||[]).map(function(t,idx){
       return (idx===0 && NOTES5[month]) ? noteItem(t, NOTES5[month]) : item(t);
     }).join("")||'<li><span>Nothing to make this month.</span></li>';
