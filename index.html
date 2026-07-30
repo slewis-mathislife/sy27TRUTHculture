@@ -104,13 +104,14 @@
   .arcdot{width:14px;height:14px;border-radius:4px;flex:0 0 14px;}
   .arcdot.rooted{background:var(--sky);}
   .arcdot.built{background:var(--steel);}
+  .arcdot.merged{background:linear-gradient(135deg,var(--sky),var(--steel));}
   .archead h3{margin:0;font-size:18px;color:var(--head);}
   .archead .concept{font-size:13.5px;color:var(--muted);font-weight:700;}
   .archead .fam{font-size:12.5px;color:var(--muted);font-style:italic;margin-left:auto;}
 
   .months{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .mcard{background:var(--paper);border:1px solid var(--border);border-left:5px solid var(--sky);border-radius:13px;padding:16px 18px 17px;box-shadow:0 12px 26px rgba(0,0,0,.4);}
-  .mcard.built{border-left-color:var(--steel);}
+  .mcard{position:relative;background:var(--paper);border:1px solid var(--border);border-left:none;border-radius:13px;padding:16px 18px 17px 21px;box-shadow:0 12px 26px rgba(0,0,0,.4);overflow:hidden;}
+  .mcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--sky),var(--steel));}
   details.mcard>summary{list-style:none;cursor:pointer;outline:none;}
   details.mcard>summary::-webkit-details-marker{display:none;}
   details.mcard>summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px;}
@@ -125,8 +126,7 @@
   .mtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
   .mmonth{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--head);font-weight:800;}
   .mdisp{display:inline-block;background:rgba(56,182,240,.2);color:#BEE6FA;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;}
-  .arcbadge{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--sky);}
-  .mcard.built .arcbadge{color:var(--steel);}
+  .arcbadge{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);}
   .mtheme{margin:11px 0 2px;font-size:18px;color:var(--head);font-weight:700;line-height:1.1;}
   .mquote{margin:6px 0 13px;font-size:13.5px;color:var(--ink);font-style:italic;}
   .mquote span{display:block;font-style:normal;font-weight:700;color:var(--steel);font-size:12px;margin-top:2px;}
@@ -205,11 +205,11 @@
   .cal h4{margin:0 0 12px;font-size:16px;color:var(--head);}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
   .cal-dow{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:800;text-align:center;padding-bottom:2px;}
-  .cal-cell{min-height:60px;border:1px solid var(--border);border-radius:8px;padding:5px 6px;background:var(--paper2);}
+  .cal-cell{min-height:60px;min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:8px;padding:5px 6px;background:var(--paper2);}
   .cal-cell.empty{background:transparent;border:none;}
   .cal-cell.marked{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky);}
   .cal-num{font-size:12px;color:var(--muted);font-weight:700;}
-  .cal-ev{margin-top:4px;font-size:10px;font-weight:700;line-height:1.2;border-radius:5px;padding:2px 4px;}
+  .cal-ev{margin-top:4px;font-size:10px;font-weight:700;line-height:1.2;border-radius:5px;padding:2px 4px;overflow-wrap:anywhere;word-break:break-word;}
   .cal-ev.bday{background:rgba(56,182,240,.24);color:#DCF1FC;}
   .cal-ev.leave{background:rgba(239,201,100,.2);color:#F3DA92;}
   .cal-ev.holiday{background:rgba(78,203,132,.2);color:#A0EDBF;}
@@ -223,6 +223,7 @@
   .btag{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;}
   @media (max-width:900px){.bglist{grid-template-columns:1fr;}}
   .cal-ev.family{background:rgba(47,182,168,.22);color:#9EE6DC;}
+  .cal-ev.event{background:rgba(236,143,106,.22);color:#F6C3A8;}
   .cal-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--muted);}
   .cal-legend span{display:inline-flex;align-items:center;gap:6px;}
   .cal-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
@@ -233,8 +234,54 @@
   .prep-col h4{margin:0 0 2px;font-size:15px;color:var(--head);}
   .prep-col .sub{color:var(--muted);font-size:12px;margin:0 0 12px;}
   .prep-list{list-style:none;margin:0;padding:0;}
-  .prep-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border);font-size:13.5px;color:var(--ink);}
+  .prep-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border);font-size:13.5px;color:var(--ink);min-width:0;}
   .prep-list li:first-child{border-top:none;}
+  .prep-list li>span:last-child{min-width:0;overflow-wrap:anywhere;}
+  .pl-body{flex:1;min-width:0;overflow-wrap:anywhere;}
+  .idea{margin-top:6px;}
+  .idea>summary{list-style:none;cursor:pointer;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--steel);display:inline-flex;align-items:center;gap:5px;outline:none;}
+  .idea>summary::-webkit-details-marker{display:none;}
+  .idea>summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:4px;}
+  .idea[open] .sc-chev{transform:rotate(90deg);}
+  .idea-b{margin-top:6px;font-size:12px;color:var(--ink);background:var(--paper2);border:1px solid var(--border);
+    border-left:3px solid var(--sky);border-radius:8px;padding:8px 10px;font-style:italic;line-height:1.5;}
+  .opts{margin-top:8px;display:grid;gap:7px;}
+  .opt{display:flex;gap:8px;align-items:flex-start;background:var(--paper2);border:1px solid var(--border);
+    border-left:3px solid var(--sky);border-radius:8px;padding:8px 10px;}
+  .otext{flex:1;min-width:0;font-size:12px;color:var(--ink);font-style:italic;line-height:1.5;overflow-wrap:anywhere;}
+  .opt-copy{flex:0 0 auto;border:1px solid var(--sky);background:transparent;color:var(--sky);border-radius:7px;
+    padding:3px 10px;font-family:inherit;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;}
+  .opt-copy:hover{background:rgba(56,182,240,.14);}
+  .opt-copy:focus-visible{outline:2px solid var(--sky);outline-offset:2px;}
+  .bfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px;}
+  .bf{border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--ink);line-height:1.45;background:var(--paper2);}
+  .bf.bend{border-left:4px solid var(--sky);}
+  .bf.flex{border-left:4px solid var(--steel);}
+  .bf-t{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin-bottom:3px;}
+  .bf.bend .bf-t{color:var(--sky);}
+  .bf.flex .bf-t{color:var(--steel);}
+  .agpill{display:inline-block;background:rgba(64,193,120,.16);color:var(--green);font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;}
+  .agsrc{font-size:10.5px;color:var(--muted);font-style:italic;margin-left:4px;}
+  @media (max-width:560px){.bfrow{grid-template-columns:1fr;}}
+  .buddy{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:12px;
+    padding:13px 16px;margin-bottom:12px;}
+  .bud-main{font-size:14.5px;color:var(--head);font-weight:700;}
+  .bud-main .arr{color:var(--sky);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin:0 6px;}
+  .bud-dates{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px;font-size:12px;color:var(--muted);font-weight:700;}
+  .bud-dates b{color:var(--sky);}
+  details.bud-email{margin-top:10px;}
+  details.bud-email>summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--sky);display:inline-flex;align-items:center;gap:6px;outline:none;}
+  details.bud-email>summary::-webkit-details-marker{display:none;}
+  details.bud-email[open] .sc-chev{transform:rotate(90deg);}
+  .bud-email textarea{width:100%;min-height:190px;margin-top:10px;background:#0B1A2E;color:var(--ink);border:1px solid var(--line);
+    border-radius:9px;padding:11px 12px;font-family:inherit;font-size:12.5px;line-height:1.5;resize:vertical;}
+  .btn-copy{margin-top:8px;border:none;border-radius:8px;background:var(--sky);color:#052236;font-family:inherit;
+    font-size:12.5px;font-weight:800;padding:8px 14px;cursor:pointer;}
+  .btn-copy:hover{background:#5cc4f5;}
+  .copied{margin-left:10px;font-size:12px;font-weight:800;color:var(--green);opacity:0;transition:opacity .15s;}
+  .copied.show{opacity:1;}
   .src{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-top:2px;}
   .amzn{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;font-weight:800;
     color:#101820;background:#FF9900;border-radius:7px;padding:4px 10px;text-decoration:none;}
@@ -286,9 +333,32 @@
     .metrics{grid-template-columns:1fr 1fr;}
     .band-purpose{margin-left:0;}
     .masthead h1{font-size:26px;}
-    .cal-cell{min-height:48px;}
+    .cal-cell{min-height:48px;padding:4px 4px;}
+    .cal-grid{gap:4px;}
+    .cal-num{font-size:11px;}
+    .cal-ev{font-size:9px;padding:2px 3px;}
+    .cal-dow{font-size:9px;}
+    .cal{padding:14px 12px 14px;}
+    .viewport{padding-left:16px;padding-right:16px;overflow-x:hidden;}
   }
 
+  /* Why bamboo panel */
+  .bam-traits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;}
+  .bam-trait{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--sky);border-radius:12px;padding:14px 16px;}
+  .bt-h{font-weight:800;color:var(--head);font-size:14px;margin-bottom:5px;}
+  .bt-b{font-size:12.5px;color:var(--ink);line-height:1.5;}
+  .bam-h{font-size:19px;color:var(--head);margin:6px 0 3px;}
+  .bam-sub{color:var(--muted);font-size:13px;margin:0 0 20px;}
+  .stalk{position:relative;margin-left:12px;padding-left:26px;border-left:3px solid rgba(56,182,240,.5);display:grid;gap:16px;}
+  .node{position:relative;}
+  .nd-dot{position:absolute;left:-46px;top:0;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#052236;
+    font-weight:800;font-size:12px;display:grid;place-items:center;border:3px solid var(--bg);}
+  .nd-body{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 16px;}
+  .nd-title{font-weight:800;color:var(--head);font-size:15px;}
+  .nd-swag{display:inline-block;background:rgba(56,182,240,.16);color:var(--sky);font-size:10.5px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.05em;padding:2px 9px;border-radius:999px;margin:5px 0 7px;}
+  .nd-mean{font-size:12.5px;color:var(--ink);line-height:1.5;}
+  @media (max-width:900px){.bam-traits{grid-template-columns:1fr;}.stalk{padding-left:20px;margin-left:10px;}.nd-dot{left:-40px;width:32px;height:32px;font-size:11px;}}
   /* ===== v2 OS shell ===== */
   body.os{background:var(--bg);}
   .app{display:flex;min-height:100vh;max-width:1440px;margin:0 auto;}
@@ -387,6 +457,7 @@
       <button class="navbtn active" data-view="view-home" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button>
       <button class="navbtn" data-view="view-team" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/></svg><span>The Team</span></button>
       <button class="navbtn" data-view="view-year" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span>The Year</span></button>
+      <button class="navbtn" data-view="view-bamboo" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c0-6 0-12 2-16"/><path d="M14 6c1-2 3-3 5-3-.4 2.4-2 4-4 4.6"/><path d="M13 12c1-1.6 3-2.4 5-2.2-.6 2-2.2 3.2-4.2 3.2"/></svg><span>Why Bamboo</span></button>
       <button class="navbtn" data-view="view-prep" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Monthly Prep</span></button>
       <button class="navbtn" data-view="view-shop" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h10.2l1.9-8H6.5"/></svg><span>Order &amp; Make</span></button>
       <button class="navbtn" data-view="view-ops" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6z"/></svg><span>How We Operate</span></button>
@@ -556,6 +627,16 @@
     </div>
   </section>
 
+  <section class="band">
+    <div class="band-head">
+      <span class="band-eyebrow">Celebration owners</span>
+      <h2 class="band-title">Celebration Captains</h2>
+      <p class="band-purpose">Each teammate captains one teammate's birthday. Start about two weeks out. Open a card to copy the assignment note.</p>
+    </div>
+    <div id="buddies"></div>
+    <p class="cal-note" id="buddyGap"></p>
+  </section>
+
   </section>
 
   <section class="view" id="view-year" data-title="The Year">
@@ -566,14 +647,43 @@
       <p class="band-purpose" style="margin-left:0;">Click any month to open it. Same mission all year, only the method flexes.</p>
       <button class="expandall" id="expandAll" type="button">Expand all</button>
     </div>
-    <div class="archead"><span class="arcdot rooted"></span><h3>Rooted in Excellence</h3>
-      <span class="concept">Bend, Don't Break</span><span class="fam">August to January &middot; bamboo and organic &middot; the mindset arc</span></div>
-    <div class="months" id="rooted"></div>
-    <div class="archead" style="margin-top:28px;"><span class="arcdot built"></span><h3>Built on Belonging</h3>
-      <span class="concept">Strong Enough to Flex</span><span class="fam">February to July &middot; training and athletic &middot; the muscle arc</span></div>
-    <div class="months" id="built"></div>
+    <div class="archead"><span class="arcdot merged"></span><h3>Rooted in Excellence, Built on Belonging</h3>
+      <span class="concept">Bend, Don't Break and Strong Enough to Flex</span><span class="fam">One arc, all year &middot; mindset and muscle, together</span></div>
+    <div class="months" id="allmonths"></div>
   </section>
 
+  </section>
+
+  <section class="view" id="view-bamboo" data-title="Why Bamboo">
+    <section class="band">
+      <div class="band-head">
+        <span class="band-eyebrow">The metaphor</span>
+        <h2 class="band-title">Why bamboo</h2>
+        <p class="band-purpose">What makes it special, and how the meaning builds month by month.</p>
+      </div>
+      <div class="frame" style="margin-bottom:24px;">
+        <p class="lead">Real strength is rooted, shared, and flexible.</p>
+        <p>Bamboo is the whole plan in one plant. It bends in the storm and springs back. Its strength is underground, in a root system the grove shares, so wind that would topple one stalk cannot topple the grove. It roots for seasons before it rises, then grows fast, in clear segments, one node at a time. That is Rooted in Excellence, Built on Belonging, and Bend, don't break, growing in front of you.</p>
+      </div>
+      <div class="bam-traits">
+        <div class="bam-trait"><div class="bt-h">Bends, then springs back</div><div class="bt-b">Flexes hard in the storm and returns upright. The bamboo that bends outlasts the oak that resists. Our mantra, made literal.</div></div>
+        <div class="bam-trait"><div class="bt-h">Strength is shared underground</div><div class="bt-b">A grove is one connected root system. The stalks hold each other up from below. That is trust, and one pride.</div></div>
+        <div class="bam-trait"><div class="bt-h">Roots before it rises</div><div class="bt-b">It builds root for a long season with little showing, then shoots up fast. Do the quiet work first, then the growth is impossible to miss.</div></div>
+        <div class="bam-trait"><div class="bt-h">Grows node by node</div><div class="bt-b">Each joint is a defined segment that lets it carry weight and still bend. Clear segments, clear roles, checkpoints along the way.</div></div>
+        <div class="bam-trait"><div class="bt-h">Hollow and humble</div><div class="bt-b">The empty center stands for an open, teachable mind. Light, but strong. Radical love and growth.</div></div>
+        <div class="bam-trait"><div class="bt-h">It regenerates</div><div class="bt-b">Cut it and the root sends up new growth. What we root in our 20th year grows for the kids who come after us.</div></div>
+      </div>
+      <h3 class="bam-h">How it builds over time</h3>
+      <p class="bam-sub">The fall arc, one node at a time. Each month's swag carries the next layer of the lesson.</p>
+      <div class="stalk">
+        <div class="node"><div class="nd-dot">Aug</div><div class="nd-body"><div class="nd-title">Root Before You Rise</div><div class="nd-swag">Living bamboo plant</div><div class="nd-mean">Bamboo builds root for seasons before it shoots. Name the mission root that will not move, then rise.</div></div></div>
+        <div class="node"><div class="nd-dot">Sep</div><div class="nd-body"><div class="nd-title">Be Water</div><div class="nd-swag">Bamboo pen</div><div class="nd-mean">The stalk flexes without snapping. Flex the method for De'Ron's coverage stretch, hold the bar for kids exactly the same.</div></div></div>
+        <div class="node"><div class="nd-dot">Oct</div><div class="nd-body"><div class="nd-title">Grow Through the Grind</div><div class="nd-swag">Bamboo notebook</div><div class="nd-mean">Bamboo grows node by node. Prune what drains you so the essential work gets light, and treat each node as a checkpoint.</div></div></div>
+        <div class="node"><div class="nd-dot">Nov</div><div class="nd-body"><div class="nd-title">Bend Toward Gratitude</div><div class="nd-swag">Bamboo travel mug</div><div class="nd-mean">The reed that bends survives the storm. Name where a teammate bent well under pressure, and thank them for it.</div></div></div>
+        <div class="node"><div class="nd-dot">Dec</div><div class="nd-body"><div class="nd-title">Hold the Root</div><div class="nd-swag">Bamboo bookmark set</div><div class="nd-mean">Underground, the roots hold through winter. Close the semester by naming what held and what nearly gave way.</div></div></div>
+        <div class="node"><div class="nd-dot">Jan</div><div class="nd-body"><div class="nd-title">Same Root, New Growth</div><div class="nd-swag">Bamboo and a resistance band</div><div class="nd-mean">Same root system, fresh shoots. From here on the mindset and the muscle grow together: bend and flex, root and strength, all the way to June.</div></div></div>
+      </div>
+    </section>
   </section>
 
   <section class="view" id="view-prep" data-title="This Month's Prep">
@@ -725,64 +835,64 @@
 <script>
 (function(){
   var MONTHS = [
-    {arc:"rooted",month:"August",disp:"Purpose",badge:"Rooted \u00b7 Bend, Don't Break",
+    {arc:"rooted",month:"August",aguilar:"Tell Empowering Stories",bend:"Choose the story you tell yourself about this year, on purpose.",flex:"Say each teammate's why back to them so they hear their own story.",disp:"Purpose",badge:"Rooted \u00b7 Bend, Don't Break",
      theme:"Root Before You Rise",quote:"You may encounter many defeats, but you must not be defeated.",author:"Maya Angelou",
-     value:"Kid Focus",swag:"Lucky bamboo plant with a Bend, Don't Break tag",
+     value:"Kid Focus",swag:"Lucky bamboo plant and a mini flex band, tagged Bend and Flex",
      launch:"Everyone names one root they will protect and one method they are willing to flex this year.",
-     touch:"Welcome-back note tied to why each leader started this work",appr:"Olay's birthday (8/29, Sat), new-role shoutouts"},
-    {arc:"rooted",month:"September",disp:"Purpose",badge:"Rooted \u00b7 Bend, Don't Break",
+     touch:"Welcome-back note tied to why each leader started this work",appr:"De'Ron's baby shower (8/22), Olay's birthday (8/29)"},
+    {arc:"rooted",month:"September",aguilar:"Build Community",bend:"Let people in before the wave hits, not after.",flex:"Build De'Ron's coverage together so no one carries it alone.",disp:"Purpose",badge:"Rooted \u00b7 Bend, Don't Break",
      theme:"Be Water",quote:"Be water, my friend.",author:"Bruce Lee",
-     value:"Team",swag:"Bamboo pen engraved Bend, Don't Break",
+     value:"Team",swag:"Bamboo pen and a hand grip or stress ball",
      launch:"Map De'Ron's coverage together. Flex the method, hold the bar for kids exactly the same.",
-     touch:"Note of support heading into the coverage stretch",appr:"De'Ron's birthday (9/11, Fri), leave send-off from 9/23"},
-    {arc:"rooted",month:"October",disp:"Curiosity",badge:"Rooted \u00b7 Bend, Don't Break",
+     touch:"Note of support heading into the coverage stretch",appr:"De'Ron's birthday (9/11), Pat's baby shower (9/15), De'Ron leave from 9/23"},
+    {arc:"rooted",month:"October",aguilar:"Be Here Now",bend:"Breathe before you react. The pause is where your best leadership lives.",flex:"Protect one distraction-free block for the team each week.",disp:"Curiosity",badge:"Rooted \u00b7 Bend, Don't Break",
      theme:"Grow Through the Grind",quote:"Nothing will work unless you do.",author:"Maya Angelou",
-     value:"Excellence",swag:"Bamboo notebook",
+     value:"Excellence",swag:"Bamboo notebook and a hand stretch band",
      launch:"Prune to grow. Each leader names one thing to stop doing so the essential work gets more light.",
-     touch:"Ask one curious question about each person outside of work",appr:"Darla's birthday (10/9, Fri), Hispanic Heritage close-out"},
-    {arc:"rooted",month:"November",disp:"Gratitude",badge:"Rooted \u00b7 Bend, Don't Break",
+     touch:"Ask one curious question about each person outside of work",appr:"Darla's birthday (10/9), Pat's send-off by 10/29"},
+    {arc:"rooted",month:"November",aguilar:"Take Care of Yourself",bend:"You cannot flex from empty. Refill on purpose.",flex:"Make rest and gratitude a visible team norm, not a guilty secret.",disp:"Gratitude",badge:"Rooted \u00b7 Bend, Don't Break",
      theme:"Bend Toward Gratitude",quote:"The reed that bends survives the storm.",author:"Proverb",
-     value:"Radical Love",swag:"Mini bamboo desk organizer",
+     value:"Radical Love",swag:"Bamboo desk organizer and a mini resistance loop",
      launch:"Each leader writes one specific thank-you for a moment a teammate flexed well under pressure.",
-     touch:"Handwritten gratitude note to each leader",appr:"Pat leave send-off (from 11/2), Thanksgiving 11/26"},
-    {arc:"rooted",month:"December",disp:"Empathy",badge:"Rooted \u00b7 Bend, Don't Break",
+     touch:"Handwritten gratitude note to each leader",appr:"Thanksgiving 11/26, welcome the new babies"},
+    {arc:"rooted",month:"December",aguilar:"Focus on the Bright Spots",bend:"Train your eye on what is working, against the brain's negativity bias.",flex:"Close the semester by naming each teammate's bright spot out loud.",disp:"Empathy",badge:"Rooted \u00b7 Bend, Don't Break",
      theme:"Hold the Root",quote:"When they go low, we go high.",author:"Michelle Obama",
-     value:"Radical Love",swag:"Bamboo travel mug",
+     value:"Radical Love",swag:"Bamboo travel mug and a muscle recovery ball",
      launch:"Semester one reflection: name one thing that held and one thing that nearly gave way.",
      touch:"A warm, no-agenda check-in before break",appr:"Holidays, end-of-semester rest"},
-    {arc:"rooted",month:"January",disp:"Resilience",badge:"Rooted \u00b7 Bend, Don't Break",
+    {arc:"rooted",month:"January",aguilar:"Cultivate Compassion",bend:"Assume the kind story about the tired person, including yourself.",flex:"Reset O3s with compassion first, then the adjusted method.",disp:"Resilience",badge:"Rooted \u00b7 Bend, Don't Break",
      theme:"Same Root, New Growth",quote:"All that you touch you change. All that you change changes you.",author:"Octavia Butler",
-     value:"Excellence",swag:"Bamboo bookmark set",
+     value:"Excellence",swag:"Bamboo bookmark set and a resistance band",
      launch:"Reset each O3 around one method you are adjusting for semester two. Keep the root, change the approach.",
      touch:"A fresh-start note naming a strength you saw last semester",appr:"MLK Day 1/18, semester-two reset"},
-    {arc:"built",month:"February",disp:"Optimism",badge:"Built \u00b7 Strong Enough to Flex",
+    {arc:"built",month:"February",aguilar:"Be a Learner",bend:"Meet the February wall with curiosity, not judgment.",flex:"Turn one team problem into a shared learning question.",disp:"Optimism",badge:"Built \u00b7 Strong Enough to Flex",
      theme:"Stretch Toward Each Other",quote:"Individual commitment to a group effort, that's what makes a team work.",author:"Vince Lombardi",
-     value:"Team",swag:"Resistance band with a tag: Leadership is about knowing when to stretch",
+     value:"Team",swag:"Resistance band and a small bamboo plant, tagged root and flex",
      launch:"The February wall. Each leader offers one concrete stretch to help a teammate carry their load.",
      touch:"Note of belief for the mid-year grind (2/11)",appr:"Kaila's birthday (2/6, Sat), Black History Month spotlights"},
-    {arc:"built",month:"March",disp:"Compassion",badge:"Built \u00b7 Strong Enough to Flex",
+    {arc:"built",month:"March",aguilar:"Play and Create",bend:"Let play back in. It unlocks the stuck places.",flex:"Build one genuinely fun, low-stakes team moment this month.",disp:"Compassion",badge:"Built \u00b7 Strong Enough to Flex",
      theme:"Train for the Long Game",quote:"Be quick, but don't hurry.",author:"John Wooden",
-     value:"Radical Love",swag:"Full stretch band kit",
+     value:"Radical Love",swag:"Stretch band kit and a bamboo stylus pen",
      launch:"Build one protected recovery beat into the calendar. Strength that never rests is rigidity waiting to snap.",
      touch:"A compassionate check-in on capacity, not output",appr:"Pat (3/17, Wed) and Tamar (3/25, Thu) birthdays, Women's History Month"},
-    {arc:"built",month:"April",disp:"Self-Awareness",badge:"Built \u00b7 Strong Enough to Flex",
+    {arc:"built",month:"April",aguilar:"Ride the Waves of Change",bend:"Slow down, name the fear, aim your energy where it counts.",flex:"Pick the one testing-season signal to watch, and let the rest flex.",disp:"Self-Awareness",badge:"Built \u00b7 Strong Enough to Flex",
      theme:"Steady Under Pressure",quote:"Float like a butterfly, sting like a bee.",author:"Muhammad Ali",
-     value:"Excellence",swag:"Grip strengthener or stress ball",
+     value:"Excellence",swag:"Grip strengthener and a bamboo desk plant",
      launch:"Name the one signal you will watch during testing and the Q4 cusp push. Stay loose on the rest.",
      touch:"Name one way each leader has grown this year",appr:"April-Michelle's birthday (4/15, Thu), admin appreciation"},
-    {arc:"built",month:"May",disp:"Celebration",badge:"Built \u00b7 Strong Enough to Flex",
+    {arc:"built",month:"May",aguilar:"Celebrate and Appreciate",bend:"Shift into appreciation, even in the hard moments.",flex:"Celebrate each teammate by name before the year closes.",disp:"Celebration",badge:"Built \u00b7 Strong Enough to Flex",
      theme:"Finish Together",quote:"Alone we can do so little; together we can do so much.",author:"Helen Keller",
-     value:"Fun",swag:"Insulated team water bottle",
+     value:"Fun",swag:"Insulated team bottle wrapped with a resistance band",
      launch:"Redistribute the load out loud. Each leader names one thing to hand off and one to pick up.",
      touch:"A celebration text the moment a leader closes something big",appr:"Teacher Appreciation Week (May 3), staff shoutouts"},
-    {arc:"built",month:"June",disp:"Reflection",badge:"Built \u00b7 Strong Enough to Flex",
+    {arc:"built",month:"June",aguilar:"Know Yourself",bend:"Reconnect to your purpose, the root that does not move.",flex:"As a team, name the one pride you are building next year.",disp:"Reflection",badge:"Built \u00b7 Strong Enough to Flex",
      theme:"One Pride, One Body",quote:"If you want to go fast, go alone. If you want to go far, go together.",author:"Proverb",
-     value:"Team",swag:"Team cap or hoodie, the shared uniform",
+     value:"Team",swag:"Team cap or hoodie and a bamboo keepsake",
      launch:"Around the table, name one growth win for each teammate by name. Let the team hear how far each person grew.",
      touch:"A closing letter naming what this person made possible",appr:"Nikki (6/11, Fri) and Hannah (6/23, Wed) birthdays, commencement"},
-    {arc:"built",month:"July",disp:"Renewal",badge:"Built \u00b7 Strong Enough to Flex",
+    {arc:"built",month:"July",aguilar:"Understand Emotions",bend:"Name what you feel before the new year names it for you.",flex:"Set the emotional tone you want the team to catch in week one.",disp:"Renewal",badge:"Built \u00b7 Strong Enough to Flex",
      theme:"Recover to Rebuild",quote:"Caring for myself is not self-indulgence, it is self-preservation.",author:"Audre Lorde",
-     value:"Fun",swag:"Massage or recovery ball. Leaders need flexibility too.",
+     value:"Fun",swag:"Massage recovery ball and a bamboo plant for the summer",
      launch:"Everyone names their off-switch and one thing they will protect this summer, then protects it.",
      touch:"A short summer rest note",appr:"Summer rest and reset"}
   ];
@@ -791,12 +901,15 @@
     return '<details class="mcard '+m.arc+'">'+
       '<summary>'+
         '<div class="mtop"><div><span class="mmonth">'+esc(m.month)+'</span>'+
-          '<span class="mdisp">'+esc(m.disp)+'</span></div><span class="arcbadge">'+esc(m.badge)+'</span></div>'+
+          '<span class="mdisp">'+esc(m.aguilar)+'</span></div><span class="arcbadge">Bend + Flex</span></div>'+
         '<h4 class="mtheme">'+esc(m.theme)+'<span class="chev">\u203a</span></h4>'+
       '</summary>'+
       '<div class="mbody">'+
         '<p class="mquote">\u201c'+esc(m.quote)+'\u201d<span>'+esc(m.author)+'</span></p>'+
+        '<div class="bfrow"><div class="bf bend"><span class="bf-t">Bend</span>'+esc(m.bend)+'</div>'+
+          '<div class="bf flex"><span class="bf-t">Flex</span>'+esc(m.flex)+'</div></div>'+
         '<dl class="mgrid">'+
+          '<div class="mrow"><dt>Resilience focus</dt><dd><span class="agpill">'+esc(m.aguilar)+'</span> <span class="agsrc">Aguilar, Onward</span></dd></div>'+
           '<div class="mrow"><dt>Staff value</dt><dd><span class="valuepill">'+esc(m.value)+'</span></dd></div>'+
           '<div class="mrow"><dt>Swag</dt><dd>'+esc(m.swag)+'</dd></div>'+
           '<div class="mrow"><dt>Launch plan</dt><dd>'+esc(m.launch)+'</dd></div>'+
@@ -805,8 +918,7 @@
         '</dl>'+
       '</div></details>';
   }
-  document.getElementById("rooted").innerHTML = MONTHS.filter(function(m){return m.arc==="rooted";}).map(mcard).join("");
-  document.getElementById("built").innerHTML = MONTHS.filter(function(m){return m.arc==="built";}).map(mcard).join("");
+  document.getElementById("allmonths").innerHTML = MONTHS.map(mcard).join("");
   var allOpen=false, eab=document.getElementById("expandAll");
   eab.addEventListener("click",function(){
     allOpen=!allOpen;
@@ -819,10 +931,10 @@
     January:[2027,0],February:[2027,1],March:[2027,2],April:[2027,3],May:[2027,4],June:[2027,5],July:[2027,6]};
   // Each day holds one or more events: [label, type]. type: bday, leave, holiday, special
   var CAL={
-    August:{3:[["Tamar's wedding anniversary","special"]],29:[["Olay's birthday","bday"]]},
-    September:{3:[["Sharmaine's wedding anniversary","family"]],7:[["Labor Day","holiday"]],11:[["De'Ron's birthday","bday"]],23:[["De'Ron leave send-off","leave"]]},
-    October:{9:[["Darla's birthday","bday"]],12:[["Indigenous Peoples' Day","holiday"]],14:[["Olay's wedding anniversary","special"]]},
-    November:{2:[["Pat leave send-off","leave"],["Journey's birthday (family)","family"]],11:[["Veterans Day","holiday"],["Pat's wedding anniversary","special"]],
+    August:{3:[["Tamar's wedding anniversary","special"]],22:[["De'Ron's baby shower","event"]],29:[["Olay's birthday","bday"]]},
+    September:{3:[["Sharmaine's wedding anniversary","family"]],7:[["Labor Day","holiday"]],11:[["De'Ron's birthday","bday"]],15:[["Pat's baby shower","event"]],23:[["De'Ron leave send-off","leave"]]},
+    October:{9:[["Darla's birthday","bday"]],12:[["Indigenous Peoples' Day","holiday"]],14:[["Olay's wedding anniversary","special"]],29:[["Pat leave send-off, his last day","leave"]]},
+    November:{2:[["Journey's birthday (family)","family"]],11:[["Veterans Day","holiday"],["Pat's wedding anniversary","special"]],
       23:[["Jayden's birthday (De'Ron)","special"]],26:[["Thanksgiving","holiday"]]},
     December:{8:[["April-Michelle's AKAversary","special"]],20:[["Kate's birthday (Pat)","special"]],
       25:[["Christmas Day","holiday"]],26:[["Brandon's birthday (Nikki)","special"]]},
@@ -854,58 +966,61 @@
        '<span><i style="background:#EFC964"></i>Leave / send-off</span>'+
        '<span><i style="background:#4ECB84"></i>Holiday / closure</span>'+
        '<span><i style="background:#B57EDC"></i>Personal date shared</span>'+
-       '<span><i style="background:#2FB6A8"></i>Your family</span></div>';
+       '<span><i style="background:#2FB6A8"></i>Your family</span>'+
+       '<span><i style="background:#EC8F6A"></i>Team event</span></div>';
     h+='<p class="cal-note">Birthdays, send-offs, and the personal dates the team chose to share, plus standard holidays, are marked. Layer in your official Newark Collegiate dates, first day, breaks, PD days, report cards, and graduation, as they are confirmed.</p>';
     document.getElementById("prepCal").innerHTML=h;
   }
 
   var PREP = {
     "August":{buy:[["9 lucky bamboo plants in simple pots","Amazon: search lucky bamboo bulk"],
+      ["9 mini flex bands","Amazon","mini resistance bands"],
       ["9 Bend, Don't Break tags","Amazon, or make on cardstock","blank kraft gift tags with string"],
       ["Olay's cake: ice cream cake, vanilla with chocolate frosting","Local bakery or Costco"]],
-      make:["Welcome-back note tied to each person's why","Olay's birthday card"],
+      make:["Welcome-back note tied to each person's why","Plan De'Ron's baby shower, around August 22","Olay's birthday card"],
       bdays:[{who:"Olay",when:"Aug 29, Sat",treat:"ice cream cake, Reese's gummies",color:"rose gold",partner:"Anthony (spouse)"}],
       note:"Launch month. Order the bamboo early so plants are on desks day one. Olay's birthday lands on a Saturday, so consider Friday 8/28."},
     "September":{buy:[["9 bamboo pens, engraved Bend, Don't Break","Amazon, or Etsy for custom engraving"],
+      ["9 hand grip or stress balls","Amazon","hand grip strengthener"],
       ["De'Ron's cake: carrot","Local bakery or Costco"]],
-      make:["Support notes for the coverage stretch","De'Ron's birthday card and leave send-off"],
+      make:["Support notes for the coverage stretch","Plan Pat's baby shower, around September 15","De'Ron's birthday card and leave send-off"],
       bdays:[{who:"De'Ron",when:"Sep 11, Fri",treat:"carrot cake, Almond Joy",color:"forest green",partner:"Zanniah (wife)"}],
       note:"His leave send-off begins 9/23. Celebrate the new baby."},
-    "October":{buy:[["9 bamboo notebooks","Amazon"],["Darla's cake: vanilla with buttercream","Local bakery or Costco"]],
-      make:["One curious question written for each person","Darla's birthday card"],
+    "October":{buy:[["9 bamboo notebooks","Amazon"],["9 hand stretch bands","Amazon","hand stretch resistance band"],["Darla's cake: vanilla with buttercream","Local bakery or Costco"]],
+      make:["A be-here-now note for each leader","Pat's leave send-off by October 29, his last day","Darla's birthday card"],
       bdays:[{who:"Darla",when:"Oct 9, Fri",treat:"vanilla with buttercream, Trolli",color:"gray",partner:"Rodney (spouse)"}]},
-    "November":{buy:[["9 mini bamboo desk organizers","Amazon"]],
-      make:["Handwritten gratitude note to each leader","Plan Pat's leave send-off"],
+    "November":{buy:[["9 mini bamboo desk organizers","Amazon"],["9 mini resistance loops","Amazon","mini resistance loop bands"]],
+      make:["Handwritten gratitude note to each leader","A note to Pat on leave, welcoming the baby"],
       note:"No team birthdays. Pat's leave begins 11/2. Thanksgiving is 11/26. Plan a warm send-off."},
-    "December":{buy:[["9 bamboo travel mugs","Amazon"]],
-      make:["A warm, no-agenda check-in with each leader","Semester reflection prompt cards"],
+    "December":{buy:[["9 bamboo travel mugs","Amazon"],["9 muscle recovery balls","Amazon","massage recovery ball"]],
+      make:["A bright-spot note for each leader","Semester reflection prompt cards"],
       note:"No team birthdays. Keep it restful heading into break."},
-    "January":{buy:[["9 bamboo bookmark sets","Amazon"]],
+    "January":{buy:[["9 bamboo bookmark sets","Amazon"],["9 resistance bands","Amazon","resistance bands"]],
       make:["A fresh-start note naming a strength you saw last semester","Reset the O3 agenda"],
       note:"No team birthdays. MLK Day is 1/18. Fresh-start energy for semester two."},
-    "February":{buy:[["9 resistance bands","Amazon"],["9 tags: Leadership is about knowing when to stretch","Amazon, or make","blank gift tags bulk"],
+    "February":{buy:[["9 resistance bands","Amazon"],["9 small bamboo plants","Amazon","small lucky bamboo plants"],["9 tags: Leadership is about knowing when to stretch","Amazon, or make","blank gift tags bulk"],
       ["Kaila's cake: vanilla cupcakes","Local bakery or Costco"]],
       make:["A note of belief for the mid-year grind","Kaila's birthday card"],
       bdays:[{who:"Kaila",when:"Feb 6, Sat",treat:"vanilla cupcakes, Kit Kats",color:"blue or black",partner:"Joshua"}],
       note:"Kaila's birthday lands on a Saturday. Consider celebrating Friday 2/5."},
-    "March":{buy:[["9 full stretch band kits","Amazon"],["Pat's cake: tres leches","Local bakery"],
+    "March":{buy:[["9 full stretch band kits","Amazon"],["9 bamboo stylus pens","Amazon","bamboo stylus pen"],["Pat's cake: tres leches","Local bakery"],
       ["Tamar's cake: funfetti or ice cream cake","Local bakery or Costco"]],
-      make:["A compassionate capacity check-in","Pat and Tamar birthday cards"],
+      make:["A play-and-create note for each leader","Pat and Tamar birthday cards"],
       bdays:[{who:"Pat",when:"Mar 17, Wed",treat:"tres leches, low-sugar candy",color:"green",partner:"Kate (wife)"},
              {who:"Tamar",when:"Mar 25, Thu",treat:"funfetti or ice cream cake, Twizzlers",color:"neutrals",partner:"Eliu (husband)"}]},
-    "April":{buy:[["9 insulated team water bottles","Amazon, or Custom Ink for the Collegiate logo"],
+    "April":{buy:[["9 grip strengtheners","Amazon","grip strengthener hand"],["9 bamboo desk plants","Amazon","small bamboo plant"],
       ["April-Michelle's cake: carrot, no nuts","Local bakery"]],
       make:["Name one way each leader has grown this year","April-Michelle's birthday card"],
       bdays:[{who:"April-Michelle",when:"Apr 15, Thu",treat:"carrot cake, no nuts, Pop-Tarts",color:"pink",partner:"Daniel (husband)"}]},
-    "May":{buy:[["9 team caps or hoodies (use the Faves tee sizes)","Custom Ink, or Amazon","blank pullover hoodies bulk"]],
+    "May":{buy:[["9 insulated team water bottles","Amazon, or Custom Ink for the Collegiate logo"],["9 resistance bands","Amazon","resistance bands"]],
       make:["Ready-to-send celebration texts","A Teacher Appreciation Week plan"],
       note:"No team birthdays. Teacher Appreciation is the week of May 3. Pull a short note from a student for a leader or two."},
-    "June":{buy:[["Nikki's cake: red velvet","Local bakery"],["Hannah's cake: vanilla ice cream cake","Local bakery or Costco"]],
+    "June":{buy:[["9 team caps or hoodies (use the Faves tee sizes)","Custom Ink, or Amazon","blank pullover hoodies bulk"],["9 bamboo keepsakes","Amazon","bamboo keepsake gift"],["Nikki's cake: red velvet","Local bakery"],["Hannah's cake: vanilla ice cream cake","Local bakery or Costco"]],
       make:["A closing letter for each person naming what they made possible","Growth-win notes for the table"],
       bdays:[{who:"Nikki",when:"Jun 11, Fri",treat:"red velvet, chocolate-covered treats",color:"lavender",partner:"Brandon"},
              {who:"Hannah",when:"Jun 23, Wed",treat:"vanilla ice cream cake, Peanut M&Ms",color:"yellow",partner:"Ben"}],
       note:"Commencement send-off. A great month to invite a student to share a note about a leader's impact."},
-    "July":{buy:[["9 massage or recovery balls","Amazon"]],
+    "July":{buy:[["9 massage or recovery balls","Amazon","massage recovery ball"],["9 bamboo plants for summer","Amazon","lucky bamboo plants"]],
       make:["A short summer rest note","Sketch next year's launch"],
       note:"Year close. Rest and recover. You cannot flex from empty."}
   };
@@ -926,21 +1041,145 @@
     }
     return out;
   }
+  var BDAY_LINE="The team is better and warmer because you are on it. Happy birthday. We are lucky to have you.";
+  var IDEAS={
+    "Welcome-back note tied to each person's why":"You started this work because [their why]. That is exactly the root we need this year. So glad you are on this team.",
+    "Olay's birthday card":BDAY_LINE,
+    "Support notes for the coverage stretch":"You are carrying extra while De'Ron is out. I see it. Tell me the one thing I can take off your plate this week.",
+    "De'Ron's birthday card and leave send-off":"Happy birthday, and go be great with your family. We have things covered here. Come back rested. We will be ready.",
+    "A be-here-now note for each leader":"Outside of work, what is something you have been into lately that I would never guess?",
+    "Darla's birthday card":BDAY_LINE,
+    "Handwritten gratitude note to each leader":"I watched you bend without breaking when [moment]. That steadiness held the whole team. Thank you.",
+    "A bright-spot note for each leader":"No agenda today. How are you, actually, heading into the break?",
+    "Semester reflection prompt cards":"One card, three prompts: What held this semester? What nearly gave way? What is the one root you are protecting next semester?",
+    "A fresh-start note naming a strength you saw last semester":"The thing you did best last semester was [strength]. Let us build the new semester on that.",
+    "Reset the O3 agenda":"New-semester O3 shape: one win, the one method you are adjusting, and what you need from me.",
+    "Plan De'Ron's baby shower, around August 22":"Two weeks out: pick a date near August 22, start the group chat, and split food, decor, and a group gift. Keep it a surprise, and loop in the people he coaches.",
+    "Plan Pat's baby shower, around September 15":"Two weeks out: pick a date near September 15, start the group chat, and split food, decor, and a group gift. Keep it a surprise, and loop in the people he coaches.",
+    "Pat's leave send-off by October 29, his last day":"His last day is October 29, so hold the send-off on or before then. A card everyone signs, a small gift, and a warm moment at the team meeting. He will not be back after the baby.",
+    "A note to Pat on leave, welcoming the baby":"Congratulations, Dad. We are holding things down here, so soak up every minute. We cannot wait to meet the baby.",
+    "A note of belief for the mid-year grind":"February is the wall. You are built for this part. I believe in how you lead when it is hard.",
+    "Kaila's birthday card":BDAY_LINE,
+    "A play-and-create note for each leader":"This is a capacity check, not an output check. On a scale from empty to full, where are you, and what would help?",
+    "Pat and Tamar birthday cards":BDAY_LINE,
+    "Name one way each leader has grown this year":"A year ago you were [then]. Now you [now]. That growth is real, and it is yours.",
+    "April-Michelle's birthday card":BDAY_LINE,
+    "Ready-to-send celebration texts":"Just heard you closed [the thing]. Dropping everything to say I am proud of you. That was excellent.",
+    "A Teacher Appreciation Week plan":"One shoutout a day, one small treat, and one public spotlight of a leader's culture win. Keep it simple and warm.",
+    "A closing letter for each person naming what they made possible":"Because of you this year, [specific thing] was possible. Here is what our kids got because you led the way you did.",
+    "Growth-win notes for the table":"One line per teammate: the single biggest way I saw you grow this year. Read them out loud at the table.",
+    "A short summer rest note":"You poured out all year. Rest is part of the work now. See you rooted and ready.",
+    "Sketch next year's launch":"Three prompts: What root held all year? What method needs to flex next year? What is the first ritual of the new year?"
+  };
+  function ideaHtml(text){
+    return '<details class="idea"><summary>Sample language <span class="sc-chev">\u203a</span></summary>'+
+      '<div class="idea-b">'+esc(text)+'</div></details>';
+  }
   function item(x){
     var t=Array.isArray(x)?x[0]:x, s=Array.isArray(x)?x[1]:"", q=Array.isArray(x)?x[2]:null;
+    var idea=(!Array.isArray(x)&&IDEAS[t])?ideaHtml(IDEAS[t]):"";
     return '<li><span class="cbox" role="button" tabindex="0" aria-label="toggle">&#10003;</span>'+
-      '<span>'+esc(t)+srcHtml(t,s,q)+'</span></li>';
+      '<span class="pl-body">'+esc(t)+srcHtml(t,s,q)+idea+'</span></li>';
   }
   function bcard(b){
     return '<div class="bcard"><span class="bwho">'+esc(b.who)+'</span><span class="bwhen">'+esc(b.when)+'</span>'+
       '<div class="bdetail"><b>Buy:</b> '+esc(b.treat)+' &middot; wrap in '+esc(b.color)+'</div>'+
       '<div class="bdetail"><b>Surprise:</b> loop in '+esc(b.partner)+', and add a short note from a student they have impacted</div></div>';
   }
+  var NOTES5={
+    "August":[
+      "The story of this team is people who choose each other. So glad you said yes to us again this year.",
+      "You started this work for a reason that still matters. That reason is the root we are building on. Welcome back.",
+      "However this year tries to write your story, you hold the pen. Rooted and ready with you.",
+      "One year older as a team, and stronger underneath. The best of our story is the part we write next.",
+      "You are not starting over, you are starting from experience. Last year is root we get to grow from."],
+    "September":[
+      "You are my first team. Before we lead anyone else, we are grounded with each other.",
+      "Isolation is the real risk this month. You are not carrying any of it alone.",
+      "Lean on us on purpose. That is what the grove is for.",
+      "We build coverage together, so the bar for kids never moves and no one breaks.",
+      "Whatever this stretch asks, we are in it shoulder to shoulder."],
+    "October":[
+      "You do not have to solve the whole year today. Just be here, in this week, with us.",
+      "Breathe before you react. The pause is where your best leadership lives.",
+      "The grind is real. Presence, not panic, is how we move through it.",
+      "One thing at a time, done with your full attention, beats ten things half done.",
+      "Right now is enough. You are doing the work, and I see it."],
+    "November":[
+      "You cannot pour from empty. Refilling is part of the job, not a break from it.",
+      "The reed that bends survives the storm. Rest is how you keep bending.",
+      "Take the care you would tell your team to take. You deserve your own advice.",
+      "Grateful for you, and for the way you show up. Now go refill.",
+      "Protect your rest this month like it matters, because it does."],
+    "December":[
+      "Your brain will hunt for what is wrong. Here is one thing you got so right this semester: [name it].",
+      "Against all the noise, you built something good. Do not let it go unnoticed.",
+      "One bright spot from you this fall: [name it]. Hold onto it over the break.",
+      "You held the root through a hard season. That is worth celebrating out loud.",
+      "The wins were real. Rest knowing what you built already matters."],
+    "January":[
+      "New semester, same root. Be gentle with the tired version of you.",
+      "Assume the kind story, about your team and about yourself.",
+      "The strength I saw in you last semester is still yours. Let us build on it.",
+      "Compassion first, then the plan. That order is not soft, it is smart.",
+      "You are allowed to reset. Fresh start, steady root."],
+    "February":[
+      "February is the wall. You are built to climb it. I believe in how you lead when it is hard.",
+      "Meet the hard stretch with curiosity, not judgment. There is something here to learn.",
+      "You do not have to have it figured out. Learning out loud is leadership too.",
+      "The stumble is data, not a verdict. Stay curious and keep going.",
+      "Still learning, still leading. That is exactly who I need you to be."],
+    "March":[
+      "Let play back in this month. It unlocks the places that feel stuck.",
+      "You are more than your to-do list. Make room to create something for the joy of it.",
+      "Recovery is training, not slacking. Build in the beat that keeps you flexible.",
+      "The team needs your lightness as much as your leadership. Bring some fun.",
+      "Long game, not a sprint. Play a little, and come back stronger."],
+    "April":[
+      "The end-of-year waves are coming. Slow down, name the fear, aim your energy where it counts.",
+      "You do not have to steady everything. Pick the one signal that matters and let the rest flex.",
+      "Change is the current, not the enemy. You know how to ride this.",
+      "Steady under pressure looks like you. Proud of how you hold the center.",
+      "Testing season will pull hard. Roots down, breathe, we move together."],
+    "May":[
+      "You made this year possible. Do not rush past that. Let yourself feel it.",
+      "Even in the hardest moments, appreciation builds us back. Here is mine for you: [name it].",
+      "We finish together. What you carried this year mattered to every kid you touched.",
+      "Before the sprint to the finish, one truth: you were excellent this year.",
+      "Celebrating you out loud, on purpose, because you earned it."],
+    "June":[
+      "One pride, one body. Reconnect to the why that does not move.",
+      "You know your root now. Next year we grow new shoots from the same ground.",
+      "The purpose that brought you here is still true. Carry it into the summer.",
+      "Proud of who you became as a leader this year. That growth is yours to keep.",
+      "Name the one pride you want to build next. We start there."],
+    "July":[
+      "Rest is part of the work now. You poured out all year, so refill fully.",
+      "Name what you feel before the new year names it for you. Then let it settle.",
+      "Summer is for roots, not results. See you rested and ready.",
+      "You earned this quiet. Soak it up without guilt.",
+      "Come back to us grounded. We will build the next thing together."]
+  };
+  function noteItem(text, arr){
+    var opts=arr.map(function(o){
+      return '<div class="opt"><span class="otext">'+esc(o)+'</span><button class="opt-copy" type="button">Copy</button></div>';
+    }).join("");
+    return '<li><span class="cbox" role="button" tabindex="0" aria-label="toggle">&#10003;</span>'+
+      '<span class="pl-body">'+esc(text)+
+      '<details class="idea"><summary>Sample language, pick one <span class="sc-chev">\u203a</span></summary>'+
+      '<div class="opts">'+opts+'</div></details></span></li>';
+  }
+  function copyText(txt, btn){
+    function flash(){ if(btn){ var o=btn.textContent; btn.textContent="Copied"; setTimeout(function(){btn.textContent=o;},1300); } }
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(flash,flash); } else { flash(); } }catch(e){ flash(); }
+  }
   function renderPrep(month){
     renderCalendar(month);
     var p=PREP[month]||{};
     document.getElementById("prepBuy").innerHTML=(p.buy||[]).map(item).join("")||'<li><span>Nothing to order this month.</span></li>';
-    document.getElementById("prepMake").innerHTML=(p.make||[]).map(item).join("")||'<li><span>Nothing to make this month.</span></li>';
+    document.getElementById("prepMake").innerHTML=(p.make||[]).map(function(t,idx){
+      return (idx===0 && NOTES5[month]) ? noteItem(t, NOTES5[month]) : item(t);
+    }).join("")||'<li><span>Nothing to make this month.</span></li>';
     var c="";
     if(p.bdays&&p.bdays.length){ c+=p.bdays.map(bcard).join(""); }
     if(p.note){ c+='<p class="prep-note">'+esc(p.note)+'</p>'; }
@@ -955,6 +1194,8 @@
     nav.appendChild(b);
   });
   document.querySelector(".prep-grid").addEventListener("click",function(e){
+    var cp=e.target.closest?e.target.closest(".opt-copy"):null;
+    if(cp){ var o=cp.parentNode.querySelector(".otext"); if(o){ copyText(o.textContent,cp); } return; }
     var t=e.target; if(t.classList&&t.classList.contains("cbox")){ t.classList.toggle("on"); }
   });
   document.querySelector(".prep-grid").addEventListener("keydown",function(e){
@@ -989,6 +1230,53 @@
   abm.addEventListener("keydown",function(e){
     var t=e.target; if(t.classList&&t.classList.contains("cbox")&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); t.classList.toggle("on"); }
   });
+
+  // ===== Birthday buddies =====
+  var BUDDIES=[
+    {planner:"Pat",celebrant:"Olay",first:"Olay",bday:"August 29",start:"August 15"},
+    {planner:"April-Michelle",celebrant:"De'Ron",first:"De'Ron",bday:"September 11",start:"August 28"},
+    {planner:"Tamar",celebrant:"Darla",first:"Darla",bday:"October 9",start:"September 25"},
+    {planner:"Nikki",celebrant:"Kaila",first:"Kaila",bday:"February 6",start:"January 23"},
+    {planner:"Hannah",celebrant:"Pat",first:"Pat",bday:"March 17",start:"March 3"},
+    {planner:"De'Ron",celebrant:"Tamar",first:"Tamar",bday:"March 25",start:"March 11"},
+    {planner:"Kaila",celebrant:"April-Michelle",first:"April-Michelle",bday:"April 15",start:"April 1"},
+    {planner:"Olay",celebrant:"Nikki",first:"Nikki",bday:"June 11",start:"May 28"},
+    {planner:"Darla",celebrant:"Hannah",first:"Hannah",bday:"June 23",start:"June 9"}
+  ];
+  function buddyEmail(b){
+    return "Hey hey "+b.planner+"!\n\n"+
+      "This year, each TRUTH teammate is being assigned the very fun task of owning the birthday celebration of one teammate, and your person is: "+b.celebrant+", whose big day is "+b.bday+".\n\n"+
+      "We want this to feel personal, joyful, and a little over the top, in the best way.\n\n"+
+      "This is your moment to make "+b.first+" feel seen and celebrated in a way that fits their brilliance.\n\n"+
+      "Start planning no later than "+b.start+". So make that group chat by then, por favor!\n\n"+
+      "Please also check in with the people "+b.first+" coaches and the regional teammates they work with so they know it is their big day. "+b.first+" can't know you are behind it, of course. You know how we do!\n\n"+
+      "And of course, if you have questions, please hit me up.\n\n"+
+      "It is going to be so great!";
+  }
+  (function(){
+    var host=document.getElementById("buddies"); if(!host) return;
+    host.innerHTML=BUDDIES.map(function(b,i){
+      return '<div class="buddy"><div class="bud-main">'+esc(b.planner)+
+        '<span class="arr">plans for</span>'+esc(b.celebrant)+'</div>'+
+        '<div class="bud-dates"><span>Birthday: <b>'+esc(b.bday)+'</b></span>'+
+        '<span>Start planning by: <b>'+esc(b.start)+'</b></span></div>'+
+        '<details class="bud-email"><summary>Assignment note <span class="sc-chev">\u203a</span></summary>'+
+        '<textarea readonly id="bud'+i+'">'+esc(buddyEmail(b))+'</textarea><br>'+
+        '<button class="btn-copy" data-i="'+i+'" type="button">Copy note</button>'+
+        '<span class="copied" id="cp'+i+'">Copied</span></details></div>';
+    }).join("");
+    host.addEventListener("click",function(e){
+      var btn=e.target.closest(".btn-copy"); if(!btn) return;
+      var i=btn.getAttribute("data-i"), ta=document.getElementById("bud"+i), tip=document.getElementById("cp"+i);
+      function done(){ if(tip){ tip.classList.add("show"); setTimeout(function(){tip.classList.remove("show");},1600); } }
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand("copy");done();}); }
+        else { ta.select(); document.execCommand("copy"); done(); }
+      }catch(err){ ta.select(); }
+    });
+    var gap=document.getElementById("buddyGap");
+    if(gap){ gap.textContent="All nine assigned. No reciprocal pairs, no repeats of last year's pairings, and Pat and Darla, Hannah and Olay, and Nikki and Darla are kept apart."; }
+  })();
 
   // ---- Culture pulse ----
   var SAMPLE = [
